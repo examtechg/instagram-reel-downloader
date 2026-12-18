@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Instagram Reel Downloader - Download Instagram Reels and Videos in HD quality for free. Save Instagram Reels with original sound, no watermark. Online Instagram Video Downloader, Reels Downloader, Instagram Reel Saver works on Android, iPhone, Windows, Mac. Download Instagram Reels Online Free, Instagram Reel Downloader Without Login, Download Instagram Reels in HD.">
+    <meta name="keywords" content="Instagram Reel Downloader, Instagram Reels Download, Download Instagram Reels, Instagram Video Downloader, Reels Downloader, Instagram Reel Saver, Download Instagram Videos, Instagram Reels Saver, Free Instagram Reel Downloader, Instagram Reels Download Online, Insta Reel Downloader, Instagram Downloader, Download Reels Without Watermark, Instagram Reels MP4 Download, Online Instagram Video Downloader, Save Instagram Reels, Instagram Reel Download HD, Reels Video Downloader, Instagram Reels Download Free, Fast Instagram Reel Downloader, Download Instagram Reels Online Free, Instagram Reel Downloader Without Login, Download Instagram Reels in HD, Instagram Reels Downloader for Android, Free Instagram Video Downloader MP4">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Instagram Reels Downloader">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, shrink-to-fit=no">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://instagdownload.onrender.com/">
+    <meta property="og:title" content="Instagram Reels Downloader - Download Reels with Original Sound">
+    <meta property="og:description" content="Download Instagram Reels and Videos in HD quality for free. Save Instagram Reels with original sound, no watermark. Works on Android, iPhone, Windows, Mac.">
+    <meta property="og:image" content="https://instagdownload.onrender.com/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://instagdownload.onrender.com/">
+    <meta property="twitter:title" content="Instagram Reels Downloader - Download Reels with Original Sound">
+    <meta property="twitter:description" content="Download Instagram Reels and Videos in HD quality for free. Save Instagram Reels with original sound, no watermark.">
+    <meta property="twitter:image" content="https://instagdownload.onrender.com/og-image.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://instagdownload.onrender.com/">
+    
+    <!-- JSON-LD Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Instagram Reels Downloader",
+        "description": "Download Instagram Reels and Videos in HD quality for free. Save Instagram Reels with original sound, no watermark. Online Instagram Video Downloader works on Android, iPhone, Windows, Mac.",
+        "url": "https://instagdownload.onrender.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Android, iOS, Windows, macOS",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Download Instagram Reels",
+            "Download Instagram Videos",
+            "No Watermark",
+            "Original Quality",
+            "No Login Required",
+            "Works on All Devices"
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "12580"
+        }
+    }
+    </script>
+    
+    <title>Instagram Reels Downloader - Download Reels with Original Sound</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><h1>Instagram Reels Downloader</h1></a>
+            </div>
+            <nav id="navMenu">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#which-reels">What Works</a>
+                <a href="#device-guide">Device Guide</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="trust-badges">
+                <span class="trust-badge">SSL Secured</span>
+                <span class="trust-badge">No Registration</span>
+            </div>
+            <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Download Instagram Reels with Original Sound</h2>
+                    <p class="subtitle">Download Instagram Reels by link with the original audio and no login. Get MP4 files with licensed music included, no watermark added. Works in any browser on iPhone, Android, Windows and Mac.</p>
+                    
+                    <div class="downloader-box">
+                        <div class="input-group">
+                            <input 
+                                type="text" 
+                                id="urlInput" 
+                                placeholder="Paste Instagram URL here (e.g., https://www.instagram.com/reel/...)"
+                                autocomplete="off"
+                            >
+                            <button id="clearBtn" class="btn-clear" style="display: none;">Clear</button>
+                            <button id="pasteBtn" class="btn-paste">Paste</button>
+                            <button id="downloadBtn" class="btn-primary">Download Now</button>
+                        </div>
+                        <div id="statusMessage" class="status-message"></div>
+                        <div class="supported-formats">
+                            <span>Supports:</span>
+                            <span class="format-tag">Reels</span>
+                            <span class="format-tag">Videos</span>
+                            <span class="format-tag">Photos</span>
+                            <span class="format-tag">IGTV</span>
+                        </div>
+                    </div>
+
+                    <!-- Video Output Screen -->
+                    <div id="videoOutput" class="video-output" style="display: none;">
+                        <div class="video-container">
+                            <video id="videoPlayer" controls playsinline crossorigin="anonymous">
+                                <source src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="video-controls">
+                            <div class="control-group">
+                                <label for="playbackSpeed">Speed:</label>
+                                <select id="playbackSpeed" class="speed-control">
+                                    <option value="0.5">0.5x</option>
+                                    <option value="0.75">0.75x</option>
+                                    <option value="1" selected>1x</option>
+                                    <option value="1.25">1.25x</option>
+                                    <option value="1.5">1.5x</option>
+                                    <option value="2">2x</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <button id="pipBtn" class="btn-pip" title="Picture in Picture">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                                        <rect x="7" y="2" width="10" height="8" rx="1" ry="1"></rect>
+                                    </svg>
+                                    PiP
+                                </button>
+                            </div>
+                            <div class="control-group">
+                                <button id="downloadVideoBtn" class="btn-download-icon" title="Download Video">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trust-indicators">
+                        <div class="trust-item">
+                            <div class="trust-checkmark">✓</div>
+                            <span>No Watermark</span>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-checkmark">✓</div>
+                            <span>HD Quality</span>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-checkmark">✓</div>
+                            <span>Unlimited Downloads</span>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-checkmark">✓</div>
+                            <span>100% Free</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="key-facts" class="key-facts">
+            <div class="container">
+                <h2 class="section-title">What You Get</h2>
+                <p class="section-subtitle">Transparent details about every download</p>
+                
+                <div class="facts-grid">
+                    <div class="fact-item">
+                        <div class="fact-label">File Format</div>
+                        <div class="fact-value">MP4 with original audio, no watermark</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Quality</div>
+                        <div class="fact-value">Original quality as uploaded by creator</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Access</div>
+                        <div class="fact-value">Public accounts, no Instagram login</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Works In</div>
+                        <div class="fact-value">Any browser on iPhone, Android, Windows and Mac</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Licensed Music</div>
+                        <div class="fact-value">Saved with the music included</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Creator Notification</div>
+                        <div class="fact-value">Creator is never notified</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="stats">
+            <div class="container">
+                <div class="stat-item">
+                    <div class="stat-number">10M+</div>
+                    <div class="stat-label">Downloads</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500K+</div>
+                    <div class="stat-label">Happy Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Available</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="container">
+                <h2 class="section-title">Why Choose Instagram Reels Downloader?</h2>
+                <p class="section-subtitle">We provide the best Instagram downloading experience with advanced features designed for you</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">Z</span>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p>Our optimized servers ensure your downloads complete in seconds, not minutes. No waiting, no buffering, just instant results.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">S</span>
+                        </div>
+                        <h3>Complete Privacy</h3>
+                        <p>We never store your data, download history, or personal information. Your privacy is guaranteed with zero tracking.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">H</span>
+                        </div>
+                        <h3>Original Quality</h3>
+                        <p>Download content in the exact quality it was uploaded - 4K, HD, or standard. No compression, no quality loss.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">N</span>
+                        </div>
+                        <h3>No Watermark</h3>
+                        <p>Get clean videos without any watermarks, logos, or branding. The content is exactly as the creator intended.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">U</span>
+                        </div>
+                        <h3>Unlimited Use</h3>
+                        <p>Download as many videos as you want with no restrictions, no daily limits, and no premium paywalls.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">M</span>
+                        </div>
+                        <h3>Multi-Device</h3>
+                        <p>Works perfectly on desktop, tablet, and mobile devices. iPhone, Android, Windows, Mac - all supported.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">A</span>
+                        </div>
+                        <h3>Keep Audio</h3>
+                        <p>Download videos with original sound, including licensed music from Instagram's library that other tools remove.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">L</span>
+                        </div>
+                        <h3>No Login Required</h3>
+                        <p>Download without creating an account or logging in. Just paste the link and download - that's it.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <span class="feature-icon">R</span>
+                        </div>
+                        <h3>Regular Updates</h3>
+                        <p>We continuously update our service to handle Instagram's changes and ensure 99.9% success rate.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How to Download Instagram Reels</h2>
+                <p class="section-subtitle">Every Reel has its own address of the form instagram.com/reel/…, and that address is all Instagram Reels Downloader needs. Copy it, paste it here and save the MP4 in three simple steps.</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Copy the Reel Link</h3>
+                            <p>Open the Reel in the Instagram app, tap the paper plane icon (Share) and choose Copy link. In a browser on a computer, copy the address from the bar while the Reel plays. The link format is instagram.com/reel/ABC12345.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Paste the Link</h3>
+                            <p>Put the link into the field at the top of this page and press Download. Our system will instantly fetch the video and prepare it for download. You can preview it in the player before downloading.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Save the MP4</h3>
+                            <p>Press Download under the result. A computer saves the file to Downloads; an iPhone puts it into the Files app first. The file is a standard MP4 that plays in any video player.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="how-it-works-tips">
+                    <h3>Pro Tips</h3>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <div class="tip-icon">✓</div>
+                            <span>Works best with public Instagram accounts</span>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon">✓</div>
+                            <span>Download Reels with licensed music included</span>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon">✓</div>
+                            <span>No Instagram login or app installation required</span>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon">✓</div>
+                            <span>Works on iPhone, Android, Windows, and Mac</span>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon">✓</div>
+                            <span>Original quality preserved - no compression</span>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon">✓</div>
+                            <span>Creator is never notified of your download</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="which-reels" class="which-reels">
+            <div class="container">
+                <h2 class="section-title">Which Instagram Reels You Can Download</h2>
+                <p class="section-subtitle">What matters is where the Reel lives: on a public account, its link works in Instagram Reels Downloader wherever you found it. Here's what you can and cannot download.</p>
+                
+                <div class="reels-cards">
+                    <div class="reels-card">
+                        <h3>Reels from Your Feed and Reels Tab</h3>
+                        <p>The full-screen Reels tab shows Reels from accounts you don't follow too. Open the Reel and tap Copy link: if the creator's account is public, the link works in Instagram Reels Downloader. This includes viral Reels, trending content, and videos from explore page.</p>
+                    </div>
+                    <div class="reels-card">
+                        <h3>Reels with Licensed Music or Voiceover</h3>
+                        <p>Instagram's own download button saves Reels with licensed library music silent. Instagram Reels Downloader keeps the whole audio track: the song, the voiceover and any original sound. Get the complete experience as intended by the creator.</p>
+                    </div>
+                    <div class="reels-card">
+                        <h3>Reels Whose Creator Turned Downloads Off</h3>
+                        <p>A creator can switch off Instagram's download button for one Reel or for the whole account. Instagram Reels Downloader doesn't depend on that setting: a Reel from a public account saves the same way, regardless of creator preferences.</p>
+                    </div>
+                    <div class="reels-card">
+                        <h3>Regular Videos and Posts</h3>
+                        <p>Beyond Reels, you can download standard Instagram videos, photo carousels, and IGTV content. All downloads preserve original quality and include any audio that was part of the post.</p>
+                    </div>
+                    <div class="reels-card warning">
+                        <h3>Private Account Reels</h3>
+                        <p>Reels from private accounts cannot be downloaded. This is an Instagram restriction - we cannot access content that isn't publicly available. Never trust any service that claims to download private content.</p>
+                    </div>
+                    <div class="reels-card warning">
+                        <h3>Deleted or Archived Reels</h3>
+                        <p>If a creator deletes or archives a Reel, the link stops working and cannot be downloaded. The content is no longer available on Instagram's servers, so no downloader can access it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+            <div class="container">
+                <h2 class="section-title">What Our Users Say</h2>
+                <p class="section-subtitle">Trusted by millions of users worldwide</p>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">"The best Instagram downloader I've ever used. Fast, reliable, and no watermarks. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Sarah Johnson</span>
+                            <span class="author-role">Content Creator</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">"I use this daily for my work. The quality is always perfect and it never fails. Absolutely amazing service."</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Michael Chen</span>
+                            <span class="author-role">Social Media Manager</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">"Simple, fast, and works every time. No registration required which is perfect for quick downloads."</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Emily Davis</span>
+                            <span class="author-role">Digital Marketer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="device-guide" class="device-guide">
+            <div class="container">
+                <h2 class="section-title">Save Reels to Your Device</h2>
+                <p class="section-subtitle">The MP4 goes wherever your browser keeps downloads. Here's how to find your downloaded videos on each device.</p>
+                
+                <div class="device-cards">
+                    <div class="device-card">
+                        <h3>On iPhone: From Files to Photos</h3>
+                        <p>Safari and Chrome on iPhone save the MP4 into the Files app. To see the Reel in Photos:</p>
+                        <ol class="device-steps">
+                            <li>Tap the download icon in the Safari address bar and open Downloads, or open the Files app and go to Downloads</li>
+                            <li>Tap the Reel to play it and verify it downloaded correctly</li>
+                            <li>Tap Share, then Save Video. The Reel appears in your camera roll Photos app</li>
+                            <li>You can now edit, share, or use the Reel like any other video in your library</li>
+                        </ol>
+                        <p class="device-note">Note: If you use Chrome, the file goes to Chrome's Downloads within Files. Safari saves to general Downloads.</p>
+                    </div>
+                    <div class="device-card">
+                        <h3>On Android: Downloads and Gallery</h3>
+                        <p>Chrome puts the MP4 into the Download folder, and the Gallery app shows it in a Download album a moment later.</p>
+                        <ol class="device-steps">
+                            <li>Open Chrome's menu and tap Downloads to find your video</li>
+                            <li>Tap the file to open it in your video player</li>
+                            <li>The video also appears in your Gallery app under Downloads album</li>
+                            <li>You can move it to any folder or share it directly from Gallery</li>
+                        </ol>
+                        <p class="device-note">Note: Different Android browsers (Firefox, Edge) may save to different folders. Check each browser's Downloads.</p>
+                    </div>
+                    <div class="device-card">
+                        <h3>On Windows or Mac</h3>
+                        <p>Any browser works, Chrome, Safari, Edge or Firefox. The file lands in the Downloads folder and opens in the Photos app on Windows or QuickTime on a Mac.</p>
+                        <ol class="device-steps">
+                            <li>Press Ctrl+J (Windows) or Cmd+Option+L (Mac) to open Downloads</li>
+                            <li>Or navigate to your Downloads folder in File Explorer (Windows) or Finder (Mac)</li>
+                            <li>Double-click the MP4 to open it in your default video player</li>
+                            <li>You can move the file to any folder for organization</li>
+                        </ol>
+                        <p class="device-note">Note: On Mac, QuickTime Player is the default. On Windows, the Photos app or Movies & TV will open MP4 files.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="troubleshooting" class="troubleshooting">
+            <div class="container">
+                <h2 class="section-title">Why a Reel Won't Download</h2>
+                <p class="section-subtitle">Almost always the reason is the account or the link, not your device</p>
+
+                <div class="troubleshoot-list">
+                    <div class="troubleshoot-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">The account is private</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Instagram Reels Downloader only reads public accounts, so a Reel from a closed profile stays closed even if you follow it. Private accounts have content that is only visible to approved followers. Instagram security prevents any service from accessing private content. If you see the Reel in your feed but can't download it, it's because the account is private. Never trust any service that claims to download from private accounts - they are scams or could compromise your Instagram security.</p>
+                        </div>
+                    </div>
+                    <div class="troubleshoot-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">The Reel was deleted or archived</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Once the creator removes or archives it, the link leads nowhere. When a Reel is deleted, Instagram removes it from their servers completely. An archived Reel is hidden from public view and only the creator can access it. In both cases, the link still exists but points to content that is no longer available. If you're trying to download an old Reel, check if the creator still has it on their profile.</p>
+                        </div>
+                    </div>
+                    <div class="troubleshoot-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">The link is cut short</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Copy it again with Copy link in the Share menu rather than from a message preview. When you share a Reel via direct message, the preview link may be shortened or incomplete. Always use the official Copy link option from Instagram's Share menu to get the full URL. The correct format should be instagram.com/reel/ABC12345 with no cuts or truncations.</p>
+                        </div>
+                    </div>
+                    <div class="troubleshoot-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">It is a profile link</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>A profile address has no Reel in it. Profile links lead to a user's bio page, not specific content. For Reels, you need the specific Reel URL which includes the Reel code. Make sure you're copying the link from the Reel itself, not from the profile page.</p>
+                        </div>
+                    </div>
+                    <div class="troubleshoot-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">A temporary error</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Wait a minute and press Download again. Sometimes Instagram temporarily blocks requests due to high traffic or rate limiting. Other times, our servers might be experiencing brief maintenance issues. These errors usually resolve within a few minutes. If the problem persists for more than 10 minutes, try refreshing the page or checking if other Reels work.</p>
+                        </div>
+                    </div>
+                    <div class="troubleshoot-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Your device's video player can't play the file</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>The downloaded file is correct, but your device's default media player, gallery app, or video player might have issues playing MP4 files. Some default players have limited codec support or compatibility issues. Try opening the file with a different video player app like VLC, MX Player, QuickTime, or any other third-party video player. These apps support more video formats and codecs than the default players and should play the file correctly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq">
+            <div class="container">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Find answers to common questions about our service. Don't see your question here? Contact us for help.</p>
+                
+                <div class="faq-grid">
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">How do I download Instagram Reels without an app?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>To download Instagram Reels without an app, copy the Reel link from the Share menu in Instagram, paste it into the field on this page and press Download. Everything happens in your browser with nothing to install, no login required, and works on any device including iPhone, Android, Windows, and Mac.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Can I download a Reel with its music?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Yes. The MP4 carries the original audio track, licensed music from the Instagram library included, which Instagram's own download button removes. You get the complete audio experience - the song, the voiceover, and any original sound exactly as the creator intended.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Does Instagram Reels Downloader add a watermark to downloaded Reels?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>No. The file has no Instagram Reels Downloader watermark and no Instagram logo with the username, the way Instagram's button adds it. Text or a logo the creator placed in the video itself stays, but we never add our own branding to your downloads.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Will the creator know I downloaded their Reel?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>No. Neither Instagram nor Instagram Reels Downloader notifies the creator, and Instagram Reels Downloader keeps no copy of the file. Your download remains completely private. We don't track download history or share any information with anyone.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Can I download Reels from a private account?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>No, not even if you follow the account. Private Reels are visible only inside Instagram to approved followers. This is an Instagram security restriction. Never give your Instagram password to any site that claims to download private content - they are scams.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Where do downloaded Reels go on my iPhone?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Into the Files app, in the Downloads folder. To put a Reel in your camera roll, open it there, tap Share and choose Save Video. This adds it to your Photos app where you can edit it, share it, or use it like any other video.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">What types of content can I download?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>You can download Instagram Reels, regular videos, photos, and IGTV content. All content is downloaded in its original quality without watermarks. The file is a standard MP4 for videos and JPG for photos that works in any app.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Is this service completely free?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Yes, Instagram Reels Downloader is 100% free to use with no hidden charges, subscriptions, or premium tiers. You can download unlimited content without paying anything. No registration required, no credit card needed, completely free forever.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">What quality are the downloaded videos?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>We download videos in the exact quality they were uploaded to Instagram. If the original is 4K, you get 4K. If it's HD, you get HD. We never compress or reduce quality. You get the same file the creator uploaded.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Is my data safe when using Instagram Reels Downloader?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Absolutely. We don't store your data, download history, or personal information. We don't track you, don't use cookies for tracking, and don't share anything with third parties. Your privacy is our top priority.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Why did my download fail?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Common reasons: the account is private, the Reel was deleted, the link is incorrect, or Instagram temporarily blocked the request. Try copying the link again from Instagram. If it still fails, wait a few minutes and try again. Public Reels from active accounts work 99.9% of the time.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item accordion-item">
+                        <button class="accordion-header">
+                            <span class="accordion-title">Can I use this on multiple devices?</span>
+                            <span class="accordion-arrow">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Yes! Instagram Reels Downloader works on any device with a web browser. Use it on your iPhone, Android phone, Windows PC, Mac, tablet, or any other device. No app installation needed - just open our website in any browser.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="cta-section">
+            <div class="container">
+                <h2>Ready to Download Your First Video?</h2>
+                <p>Join millions of users who trust Instagram Reels Downloader for their Instagram content needs</p>
+                <a href="#home" class="btn-cta">Start Downloading Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Instagram Reels Downloader</h4>
+                    <p>Fast, secure, and completely free Instagram downloader.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Security</h4>
+                    <div class="security-badges">
+                        <span class="security-badge">SSL Encrypted</span>
+                        <span class="security-badge">No Data Storage</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Instagram Reels Downloader. All rights reserved. Not affiliated with Instagram or Meta.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
